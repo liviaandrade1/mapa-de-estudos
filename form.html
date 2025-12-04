@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dracula">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Estudo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="p-6">
+
+    <div class="max-w-xl mx-auto bg-base-200 p-6 rounded-xl shadow-lg">
+
+        <h2 class="text-3xl font-bold text-primary mb-4">Adicionar estudo</h2>
+
+        <form method="post" th:object="${task}" class="flex flex-col gap-4">
+
+            <!-- Matéria -->
+            <label class="form-control">
+                <span class="label-text font-semibold">Matéria</span>
+                <input name="title" type="text" class="input input-bordered" placeholder="Ex: Matemática" />
+                <p class="text-error text-sm" th:errors="*{title}"></p>
+            </label>
+
+            <!-- Conteúdo -->
+            <label class="form-control">
+                <span class="label-text font-semibold">Conteúdo / Tópico</span>
+                <input name="description" type="text" class="input input-bordered"
+                    placeholder="Ex: Funções do 1º grau" />
+                <p class="text-error text-sm" th:errors="*{description}"></p>
+            </label>
+
+            <!-- Tempo estimado -->
+            <label class="form-control">
+                <span class="label-text font-semibold">Tempo de estudo (min)</span>
+                <input name="score" type="number" class="input input-bordered" placeholder="Ex: 30" />
+                <p class="text-error text-sm" th:errors="*{score}"></p>
+            </label>
+
+            <!-- Botões -->
+            <div class="flex justify-end gap-3 mt-2">
+                <a href="/tasks" class="btn btn-neutral">Cancelar</a>
+                <button class="btn btn-primary">Salvar</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

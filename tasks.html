@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dracula">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Estudos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar bg-base-200 shadow-sm px-6">
+        <span class="text-xl font-bold">📚 Mapa de Estudos</span>
+        <div class="flex-1"></div>
+
+        <!-- User Dropdown -->
+        <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+                <div class="w-10 rounded-full">
+                    <img alt="avatar" th:src="${user.attributes.avatar_url}" />
+                </div>
+            </div>
+            <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow">
+                <li><span th:text="${user.attributes.email}"></span></li>
+                <li><a href="/logout">Sair</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- BOTÃO CRIAR ESTUDO -->
+    <div class="flex justify-end mx-6 my-4">
+        <a href="/tasks/form" class="btn btn-primary btn-wide">
+            ➕ Adicionar estudo
+        </a>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div th:if="${message != null}" class="alert alert-success mx-6 mb-4">
+        <span th:text="${message}"></span>
+    </div>
+
+    <!-- GRID DE ESTUDOS -->
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-6 pb-10">
+
+        <div th:each="task : ${tasks}" class="card bg-base-300 shadow-lg w-full relative">
+
+            <!-- Avatar do usuário -->
+            <div th:if="${task.user != null}" class="avatar absolute top-4 right-4">
+                <div class="w-10 rounded-full">
+                    <img th:src="${task.user.avatar}" />
+                </div>
+            </div>
+
+            <!-- Duração -->
+            <div class="badge badge-primary m-4">
+                ⏳ <span th:text="${task.score}"></span> min
+            </div>
+
+            <div class="card-body">
+
+                <!-- Matéria -->
+                <h2 class="card-title text-primary" th:text="${task.title}"></h2>
+
+                <!-- Conteúdo -->
+                <p class="opacity-70" th:text="${task.description}"></p>
+
+                <!-- Progresso -->
+                <div class="flex justify-center py-4">
+                    <div class="radial-progress text-primary border-primary border-4"
+                        th:style="${'--value:' + task.status}"
+                        th:text="${task.status + '%'}">
+                    </div>
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="card-actions justify-end mt-2">
+
+                    <!-- Apagar -->
+                    <form method="POST" th:action="${'/tasks/' + task.id}">
+                        <input type="hidden" name="_method" value="delete" />
+                        <button class="btn btn-error btn-sm">Excluir</button>
+                    </form>
+
+                    <!-- Iniciar/Progredir -->
+                    <form method="POST" th:action="${'/tasks/' + task.id + '/catch'}">
+                        <input type="hidden" name="_method" value="put" />
+                        <button class="btn btn-warning btn-sm">▶️</button>
+                    </form>
+
+                    <!-- +10% -->
+                    <form method="POST" th:action="${'/tasks/' + task.id + '/add'}">
+                        <input type="hidden" name="_method" value="put" />
+                        <button class="btn btn-info btn-sm">➕10%</button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
